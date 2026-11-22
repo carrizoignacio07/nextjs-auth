@@ -1,11 +1,9 @@
 import { getServerSession } from "next-auth";
 import Image from "next/image";
 import ButtonSignout from "../../components/ui/ButtonSignOut";
-import ButtonSignIn from "../../components/ui/ButtonSignIn";
 import Link from "next/link";
 
 async function ProfilePage() {
-  "use cache";
   const session = await getServerSession();
 
   return (
@@ -28,7 +26,7 @@ async function ProfilePage() {
             <ButtonSignout />
           </div>
         ) : (
-          <ButtonSignIn />
+          <Link href="/" />
         )}
       </div>
     </>
