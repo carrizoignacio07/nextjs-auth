@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./Providers";
+import ThemeProvider from "./theme-provider";
 import Header from "./components/layouts/Header";
 import Footer from "./components/layouts/Footer";
 
@@ -18,11 +20,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Header />
-        <main className="flex-1 flex flex-col items-center justify-center gap-4 p-4">
-          {children}
-        </main>
-        <Footer />
+        <ThemeProvider>
+          <Providers>
+            <Header />
+            <main className="flex-1 flex flex-col items-center justify-center gap-4 p-4">
+              {children}
+            </main>
+            <Footer />
+          </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );
