@@ -1,10 +1,12 @@
-"use client";
 import Link from "next/link";
-import { signIn, useSession, signOut } from "next-auth/react";
+import { getServerSession } from "next-auth";
 import Image from "next/image";
+import ButtonSignout from "../components/ui/ButtonSignOut";
+import ButtonSignIn from "../components/ui/ButtonSignIn";
 
-export default function Dashboard() {
-  const { data: session } = useSession();
+export default async function Dashboard() {
+  // const { data: session } = useSession();
+  const session = await getServerSession();
   return (
     <>
       <h1 className="m-5 text-center text-3xl font-bold">
@@ -14,32 +16,19 @@ export default function Dashboard() {
         <div className="flex gap-x-2 items-center">
           <Link href="/dashboard">Dashboard</Link>
           <p>
-            {session.user.name} {session.user.email}
+            {session?.user?.name} {session?.user?.email}
           </p>
           <Image
             width={500}
             height={500}
-            src={session.user.image!}
+            src={session?.user?.image || ""}
             alt={session.user.name!}
             className="w-10 h-10 rounded-full cursor-pointer"
           />
-          <button
-            onClick={async () => {
-              await signOut({
-                callbackUrl: "/",
-              });
-            }}
-          >
-            Logout
-          </button>
+          <ButtonSignout />
         </div>
       ) : (
-        <button
-          onClick={() => signIn()}
-          className="bg-sky-400 px-3 py-2 rounded"
-        >
-          Sign In
-        </button>
+        <ButtonSignIn />
       )}
     </>
   );

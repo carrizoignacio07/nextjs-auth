@@ -1,46 +1,31 @@
-"use client";
-import Link from "next/link";
-import { signIn, useSession, signOut } from "next-auth/react";
-import Image from "next/image";
+import ButtonSignIn from "@/app/components/ui/ButtonSignIn";
+import { FaGithub } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
+import { FaFacebook } from "react-icons/fa";
 
 export default function Login() {
-  const { data: session } = useSession();
   return (
     <>
       <h1 className="m-5 text-center text-3xl font-bold">
         Welcome to the Login Page
       </h1>
-      {session?.user ? (
-        <div className="flex gap-x-2 items-center">
-          <Link href="/dashboard">Dashboard</Link>
-          <p>
-            {session.user.name} {session.user.email}
-          </p>
-          <Image
-            width={500}
-            height={500}
-            src={session.user.image!}
-            alt={session.user.name!}
-            className="w-10 h-10 rounded-full cursor-pointer"
-          />
-          <button
-            onClick={async () => {
-              await signOut({
-                callbackUrl: "/",
-              });
-            }}
-          >
-            Logout
-          </button>
-        </div>
-      ) : (
-        <button
-          onClick={() => signIn()}
-          className="bg-sky-400 px-3 py-2 rounded"
+      <div className="flex flex-col items-center justify-center gap-3">
+        <ButtonSignIn styles="bg-blue-500 hover:bg-blue-700" provider="github">
+          <FaGithub />
+          Login con Github
+        </ButtonSignIn>
+        <ButtonSignIn styles="bg-blue-500 hover:bg-blue-700" provider="google">
+          <FaGoogle />
+          Login con Google
+        </ButtonSignIn>
+        <ButtonSignIn
+          styles="bg-blue-500 hover:bg-blue-700"
+          provider="facebook"
         >
-          Sign In
-        </button>
-      )}
+          <FaFacebook />
+          Login con Facebook
+        </ButtonSignIn>
+      </div>
     </>
   );
 }

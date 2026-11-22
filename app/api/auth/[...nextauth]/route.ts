@@ -13,6 +13,9 @@ export const authOptions = {
       clientSecret: process.env.GOOGLE_SECRET!,
     }),
   ],
+  // pages: {
+  //   signIn: "/auth/login",
+  // },
 };
 
 const handler = NextAuth(authOptions);
