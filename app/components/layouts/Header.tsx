@@ -1,5 +1,5 @@
-import Link from "next/link";
 import NavBar from "./NavBar";
+import Link from "next/link";
 
 export default function Header() {
   return (
@@ -7,7 +7,7 @@ export default function Header() {
       <Link href="/">
         <h1 className="text-2xl font-bold">My App</h1>
       </Link>
-      <NavBar></NavBar>
+      <NavBar />
     </header>
   );
 }
