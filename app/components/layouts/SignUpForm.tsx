@@ -45,7 +45,10 @@ export default function SignUpForm() {
         Register
       </h1>
 
-      <label htmlFor="username" className="text-slate-500 mb-2 block text-sm">
+      <label
+        htmlFor="username"
+        className="text-white-700 font-medium mb-2 block text-base"
+      >
         Username:
       </label>
       <input
@@ -56,15 +59,18 @@ export default function SignUpForm() {
             message: "Username is required",
           },
         })}
-        className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
-        placeholder="yourUser123"
+        className="p-3 rounded-xl block mb-2 bg-slate-900 text-slate-300 w-full"
+        placeholder="johndoe123"
       />
 
       {errors.username && (
         <span className="text-red-500 text-xs">{errors.username.message}</span>
       )}
 
-      <label htmlFor="email" className="text-slate-500 mb-2 block text-sm">
+      <label
+        htmlFor="email"
+        className="text-white-700 font-medium mb-2 block text-base"
+      >
         Email:
       </label>
       <input
@@ -75,14 +81,17 @@ export default function SignUpForm() {
             message: "Email is required",
           },
         })}
-        className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
-        placeholder="user@email.com"
+        className="p-3 rounded-xl block mb-2 bg-slate-900 text-slate-300 w-full"
+        placeholder="johndoe123@email.com"
       />
       {errors.email && (
         <span className="text-red-500 text-xs">{errors.email.message}</span>
       )}
 
-      <label htmlFor="password" className="text-slate-500 mb-2 block text-sm">
+      <label
+        htmlFor="password"
+        className="text-white-700 font-medium mb-2 block text-base"
+      >
         Password:
       </label>
       <input
@@ -93,7 +102,7 @@ export default function SignUpForm() {
             message: "Password is required",
           },
         })}
-        className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
+        className="p-3 rounded-xl block mb-2 bg-slate-900 text-slate-300 w-full"
         placeholder="********"
       />
       {errors.password && (
@@ -102,7 +111,7 @@ export default function SignUpForm() {
 
       <label
         htmlFor="confirmPassword"
-        className="text-slate-500 mb-2 block text-sm"
+        className="text-white-700 font-medium mb-2 block text-base"
       >
         Confirm Password:
       </label>
@@ -114,7 +123,7 @@ export default function SignUpForm() {
             message: "Confirm Password is required",
           },
         })}
-        className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
+        className="p-3 rounded-xl block mb-2 bg-slate-900 text-slate-300 w-full"
         placeholder="********"
       />
       {errors.confirmPassword && (
@@ -123,7 +132,7 @@ export default function SignUpForm() {
         </span>
       )}
 
-      <button className="w-full bg-blue-500 text-white p-3 rounded-lg mt-2">
+      <button className="w-full rounded-3xl bg-blue-500 text-white p-3 cursor-pointer mt-2">
         Register
       </button>
     </form>

@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import ButtonSignout from "../ui/ButtonSignOut";
 
-async function NavBar() {
+export async function NavBar() {
   const session = await getServerSession(authOptions);
   return (
     <nav className="p-4 flex items-center justify-between gap-5">

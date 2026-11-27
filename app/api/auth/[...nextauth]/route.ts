@@ -14,21 +14,25 @@ export const authOptions = {
         password: { label: "Password", type: "password", placeholder: "*****" },
       },
       async authorize(credentials) {
+        if (!credentials?.email || !credentials.password) {
+          throw new Error("Missing credentials");
+        }
+
         const userFound = await db.orm.public.User.where({
-          email: credentials?.email,
+          email: credentials.email,
         }).first();
 
         if (!userFound) throw new Error("No user found");
 
         const matchPassword = await bcrypt.compare(
-          credentials?.password,
+          credentials.password,
           userFound.password,
         );
 
         if (!matchPassword) throw new Error("Wrong password");
 
         return {
-          id: userFound.id,
+          id: String(userFound.id),
           name: userFound.username,
           email: userFound.email,
         };

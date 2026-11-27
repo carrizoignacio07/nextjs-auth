@@ -1,7 +1,7 @@
 import NavBar from "./NavBar";
 import Link from "next/link";
 
-export default function Header() {
+export default async function Header() {
   return (
     <header className="py-2 px-5 flex items-center justify-between">
       <Link href="/">
