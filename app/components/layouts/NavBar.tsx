@@ -15,6 +15,7 @@ export async function NavBar() {
       ) : (
         <>
           <Link href="/dashboard">Dashboard</Link>
+          <Link href="/dashboard/profile">Profile</Link>
           <ButtonSignout />
         </>
       )}
