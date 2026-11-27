@@ -45,7 +45,10 @@ export default function SignInForm() {
         Sign In
       </h1>
 
-      <label htmlFor="username" className="text-slate-500 mb-2 block text-sm">
+      <label
+        htmlFor="username"
+        className="text-white-700 font-medium mb-2 block text-base"
+      >
         Username:
       </label>
       <input
@@ -57,14 +60,17 @@ export default function SignInForm() {
           },
         })}
         className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
-        placeholder="yourUser123"
+        placeholder="jonhdoe123"
       />
 
       {errors.username && (
         <span className="text-red-500 text-xs">{errors.username.message}</span>
       )}
 
-      <label htmlFor="password" className="text-slate-500 mb-2 block text-sm">
+      <label
+        htmlFor="password"
+        className="text-white-700 font-medium mb-2 block text-base"
+      >
         Password:
       </label>
       <input
@@ -82,8 +88,8 @@ export default function SignInForm() {
         <span className="text-red-500 text-sm">{errors.password.message}</span>
       )}
 
-      <button className="w-full bg-blue-500 text-white p-3 rounded-lg mt-2">
-        Register
+      <button className="w-full rounded-3xl bg-blue-500 text-white p-3 cursor-pointer mt-2">
+        Log in
       </button>
     </form>
   );
