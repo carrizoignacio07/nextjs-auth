@@ -53,7 +53,9 @@ export const authOptions = {
     }),
   ],
   pages: {
-    signIn: "/auth/login",
+    signIn: "/auth/signin",
+    signOut: "/auth/signout",
+    newUser: "/auth/register",
   },
 };
 

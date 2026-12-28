@@ -9,7 +9,7 @@ export async function NavBar() {
     <nav className="p-4 flex items-center justify-between gap-5">
       {!session?.user ? (
         <>
-          <Link href="/auth/login">Login</Link>
+          <Link href="/auth/signin">Sign In</Link>
           <Link href="/auth/register">Register</Link>
         </>
       ) : (
