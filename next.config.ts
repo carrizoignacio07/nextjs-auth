@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       new URL("https://avatars.githubusercontent.com/u/101609665?v=4"),
       new URL("https://lh3.googleusercontent.com/**"),
+      {
+        protocol: "https",
+        hostname: "platform-lookaside.fbsbx.com",
+        pathname: "/platform/profilepic/**",
+      },
     ],
   },
 };
