@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 type RegisterForm = {
-  username: string;
+  name: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -25,7 +25,7 @@ export default function SignInForm() {
     const res = await fetch("/api/auth/register", {
       method: "POST",
       body: JSON.stringify({
-        username: data.username,
+        name: data.name,
         email: data.email,
         password: data.password,
       }),
@@ -35,7 +35,7 @@ export default function SignInForm() {
     });
 
     if (res.ok) {
-      router.push("/auth/login");
+      router.push("/auth/signin");
     }
   });
 
@@ -53,7 +53,7 @@ export default function SignInForm() {
       </label>
       <input
         type="text"
-        {...register("username", {
+        {...register("name", {
           required: {
             value: true,
             message: "Username is required",
@@ -63,8 +63,8 @@ export default function SignInForm() {
         placeholder="jonhdoe123"
       />
 
-      {errors.username && (
-        <span className="text-red-500 text-xs">{errors.username.message}</span>
+      {errors.name && (
+        <span className="text-red-500 text-xs">{errors.name.message}</span>
       )}
 
       <label
