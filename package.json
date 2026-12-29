@@ -11,6 +11,9 @@
     "contract:emit": "prisma contract emit"
   },
   "dependencies": {
+    "@auth/prisma-adapter": "^2.11.3",
+    "@prisma/client": "^7.10.1",
+    "@prisma/extension-accelerate": "^3.0.1",
     "@prisma/orm-postgres": "^8.0.0-rc.24",
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",

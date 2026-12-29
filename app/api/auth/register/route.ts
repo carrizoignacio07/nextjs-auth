@@ -39,9 +39,10 @@ export async function POST(request: Request) {
 
     const hashedPassword = await bcrypt.hash(data.password, 10);
     const newUser = await db.orm.public.User.create({
-      username: data.username,
+      name: data.name,
       email: data.email,
       password: hashedPassword,
+      updatedAt: new Date(),
     });
 
     const { password = null, ...user } = newUser;
