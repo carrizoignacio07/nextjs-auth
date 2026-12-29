@@ -1,8 +1,10 @@
+import { AuthProvider } from "./Providers";
+import Header from "./components/layouts/Header";
+import Footer from "./components/layouts/Footer";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Header from "./components/layouts/Header";
-import Footer from "./components/layouts/Footer";
+import { Suspense } from "react";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,11 +20,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <Header />
-        <main className="flex-1 flex flex-col items-center justify-center gap-4 p-4">
-          {children}
-        </main>
-        <Footer />
+        <AuthProvider>
+          <Suspense fallback={<nav className="p-4">Cargando...</nav>}>
+            <Header />
+          </Suspense>
+          <main className="h-[calc(100vh-9rem)] flex flex-col justify-center items-center">
+            {children}
+          </main>
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

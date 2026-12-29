@@ -1,7 +1,8 @@
-export default function Register() {
+import SignUpForm from "@/app/components/layouts/SignUpForm";
+export default function RegisterPage() {
   return (
-    <h1 className="m-5 text-center text-3xl font-bold">
-      Welcome to the Register Page
-    </h1>
+    <>
+      <SignUpForm />
+    </>
   );
 }
