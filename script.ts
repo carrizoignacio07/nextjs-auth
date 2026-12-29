@@ -3,7 +3,7 @@ import { db } from "./src/prisma/db.js";
 async function main() {
   const created = await db.orm.public.User.create({
     email: "alice@example.com",
-    username: "alia",
+    name: "alia",
   });
   console.log("Created:", created);
 
