@@ -5,6 +5,7 @@ import FacebookProvider from "next-auth/providers/facebook";
 import CredentialsProvider from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 import { db } from "@/src/prisma/db";
+import { PrismaAdapter } from "@auth/prisma-adapter";
 
 export const authOptions = {
   providers: [
@@ -27,14 +28,14 @@ export const authOptions = {
 
         const matchPassword = await bcrypt.compare(
           credentials.password,
-          userFound.password,
+          userFound.password!,
         );
 
         if (!matchPassword) throw new Error("Wrong password");
 
         return {
           id: String(userFound.id),
-          name: userFound.username,
+          name: userFound.name,
           email: userFound.email,
         };
       },
@@ -57,6 +58,7 @@ export const authOptions = {
     signOut: "/auth/signout",
     newUser: "/auth/register",
   },
+  adapter: PrismaAdapter(db),
 };
 
 const handler = NextAuth(authOptions);
