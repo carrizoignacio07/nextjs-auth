@@ -35,7 +35,7 @@ export default function SignUpForm() {
     });
 
     if (res.ok) {
-      router.push("/auth/login");
+      router.push("/auth/signin");
     }
   });
 

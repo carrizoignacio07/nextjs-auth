@@ -46,17 +46,17 @@ export default function SignInForm() {
       </h1>
 
       <label
-        htmlFor="username"
+        htmlFor="name"
         className="text-white-700 font-medium mb-2 block text-base"
       >
-        Username:
+        Name:
       </label>
       <input
         type="text"
         {...register("name", {
           required: {
             value: true,
-            message: "Username is required",
+            message: "Name is required",
           },
         })}
         className="p-3 rounded block mb-2 bg-slate-900 text-slate-300 w-full"
