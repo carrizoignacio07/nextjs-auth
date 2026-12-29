@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     }
 
     const usernameFound = await db.orm.public.User.where({
-      email: data?.username,
+      email: data?.name,
     }).first();
 
     if (usernameFound) {
