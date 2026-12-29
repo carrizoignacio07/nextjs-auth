@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 
 type RegisterForm = {
-  username: string;
+  name: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -25,7 +25,7 @@ export default function SignUpForm() {
     const res = await fetch("/api/auth/register", {
       method: "POST",
       body: JSON.stringify({
-        username: data.username,
+        name: data.name,
         email: data.email,
         password: data.password,
       }),
@@ -46,25 +46,25 @@ export default function SignUpForm() {
       </h1>
 
       <label
-        htmlFor="username"
+        htmlFor="name"
         className="text-white-700 font-medium mb-2 block text-base"
       >
-        Username:
+        Name:
       </label>
       <input
         type="text"
-        {...register("username", {
+        {...register("name", {
           required: {
             value: true,
-            message: "Username is required",
+            message: "Name is required",
           },
         })}
         className="p-3 rounded-xl block mb-2 bg-slate-900 text-slate-300 w-full"
         placeholder="johndoe123"
       />
 
-      {errors.username && (
-        <span className="text-red-500 text-xs">{errors.username.message}</span>
+      {errors.name && (
+        <span className="text-red-500 text-xs">{errors.name.message}</span>
       )}
 
       <label
